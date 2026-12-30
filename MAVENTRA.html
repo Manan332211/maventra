@@ -1,93 +1,407 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MAVENTRA</title>
-<meta name="claude:search" content="A one-page website for MAVENTRA, a web development agency. Visitors pick a project type, browse services, sample work and pricing tiers, read common questions and fill in a demo contact form. It has a black and silver look with 3D metal coins.">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#000;--ink:#f4f4f4;--mute:#a8a8a8;--card:#0d0d0dd9;--green:#fff;--on:#000;--gold:#777;--line:#ffffff24;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
-h1,h2,h3,.logo{font-family:Syne,system-ui,sans-serif;line-height:1.08}
-h1{font-size:clamp(2.5rem,6vw,4.6rem)}h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:24px}
-.w{width:min(1120px,100% - 40px);margin:auto}section{padding:72px 0;scroll-margin-top:70px}
-header{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-header .w{display:flex;align-items:center;justify-content:space-between;min-height:64px;flex-wrap:wrap}
-.logo{font-size:1.4rem;font-weight:600}nav{display:flex;gap:28px}a{color:inherit;text-decoration:none}a:hover{color:var(--green)}
-button,input,select,textarea{font:inherit;color:inherit}
-.btn{display:inline-block;background:var(--green);color:var(--on);border:0;border-radius:6px;padding:11px 20px;font-weight:600;cursor:pointer}.btn:hover{color:var(--on);filter:brightness(1.12)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-#menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}.hero p{color:var(--mute);margin:20px 0 28px;max-width:46ch}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.pair{display:flex;gap:12px}label{display:block;flex:1;font-weight:600}
-input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:4px;font-weight:400}
-svg,canvas{width:100%;display:block}.flow{stroke-dasharray:8 10;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-18}}
-.rows article{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}.rows p{color:var(--mute)}
-.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0;list-style-position:inside}ol li{border-top:4px solid var(--gold);padding-top:14px}
-form{display:grid;gap:14px;max-width:560px}[aria-invalid=true]{border-color:#d0483b}#msg{font-weight:600;min-height:1.6em}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute)}
-@media(max-width:760px){#menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:12px;padding-bottom:16px}nav.open{display:flex}.hero,.rows article,ol{grid-template-columns:1fr}section{padding:48px 0}}
-@media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-html{background:#000}body{background:none}header{background:#000c;backdrop-filter:blur(10px)}
-h1{font-size:clamp(2.6rem,7.5vw,6rem);font-weight:500;letter-spacing:-.03em}
-.hero{grid-template-columns:1fr;min-height:100vh;align-content:end}.hero .box{margin-top:48px;max-width:560px}
-section:not(.hero){min-height:70vh}.btn{border-radius:99px}
-details{border-top:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600;font-size:1.15rem}details p{color:var(--mute);margin-top:8px}
-#frame{margin:auto;max-width:100%;transition:max-width .4s;display:grid;gap:18px;justify-items:start;container-type:inline-size}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.tiles i{height:110px;border-radius:10px;background:var(--line)}@container (max-width:420px){.tiles{grid-template-columns:1fr}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.grid.logos{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));text-align:center}.note{color:var(--mute);margin:-12px 0 20px}.lead{font-size:clamp(1.4rem,3vw,2.2rem);max-width:30ch}.shot{height:160px;border-radius:10px;background:linear-gradient(135deg,#555,#111);margin-bottom:14px}.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.chips li{border:1px solid var(--line);border-radius:99px;padding:8px 18px}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}section:not(.hero){min-height:0}
-</style>
-</head>
-<body>
-<canvas id="bg" aria-hidden="true"></canvas>
-<header><div class="w"><a class="logo" href="#top">MAVENTRA</a><button id="menu" aria-expanded="false">Menu</button><nav><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav></div></header>
-<main class="w">
-<section class="hero" id="top"><div><h1>Websites built to work as hard as you do</h1><p>MAVENTRA is a web development agency. We design and build business websites, online stores and web apps.</p><a class="btn" href="#contact">Start a project</a></div>
-<div class="box"><label>What do you need?<select id="kind"><option value="A focused set of pages that explain what you do and bring in enquiries.">Business website</option><option value="Product pages, a cart, payments and a way to manage orders.">Online store</option><option value="Accounts, dashboards and features built around your workflow.">Web app</option><option value="A clearer design and faster pages, keeping the content that still works.">Redesign</option></select></label><p id="out" aria-live="polite" style="margin-top:14px"></p></div></section>
-<section id="clients"><h2>Client logos</h2><p class="note">Sample spaces. Your clients’ logos go here, with their permission.</p><div class="grid logos"><div class="box">Client 1</div><div class="box">Client 2</div><div class="box">Client 3</div><div class="box">Client 4</div></div></section>
-<section id="about"><h2>About MAVENTRA</h2><p class="lead">We are a web development agency that plans, designs and builds websites around what your customers need to do.</p></section>
-<section id="services" class="rows"><h2>What we build</h2><article><h3>Business websites</h3><p>Clear, fast sites that help visitors understand you and get in touch.</p></article><article><h3>Online stores</h3><p>Catalogues, checkout and order management your team can run.</p></article><article><h3>Web apps</h3><p>Portals, dashboards and internal tools made for how you work.</p></article><article><h3>UI and UX design</h3><p>Page plans and prototypes you can try before we write the code.</p></article><article><h3>Care and support</h3><p>Updates, fixes and improvements after launch.</p></article></section>
-<section id="work"><h2>Featured portfolio</h2><p class="note">Sample concepts, not client projects.</p><div class="grid "><div class="box"><div class="shot"></div><h3>Online store</h3><p>Catalogue, cart and checkout.</p></div><div class="box"><div class="shot"></div><h3>Business website</h3><p>Service pages and enquiry form.</p></div><div class="box"><div class="shot"></div><h3>Web app</h3><p>Dashboard with user accounts.</p></div></div></section>
-<section id="why"><h2>Why choose us</h2><div class="grid "><div class="box"><h3>Plain answers</h3><p>You know what is being built and why.</p></div><div class="box"><h3>Built for phones</h3><p>Every page is designed for small screens too.</p></div><div class="box"><h3>Yours to run</h3><p>You get the access and guidance to manage your site.</p></div></div></section>
-<section id="tech"><h2>Technologies</h2><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Node.js</li><li>PostgreSQL</li><li>WordPress</li><li>Shopify</li></ul></section>
-<section id="process"><h2>How a project runs</h2><ol><li><h3>Discover</h3><p>We agree goals, pages and budget.</p></li><li><h3>Design</h3><p>You review layouts and ask for changes.</p></li><li><h3>Build and launch</h3><p>We develop, test on real devices and go live.</p></li></ol></section>
-<section id="stats"><h2>Achievements</h2><p class="note">Replace 00 with figures you can back up.</p><div class="grid logos"><div class="box"><h3>00</h3><p>Projects delivered</p></div><div class="box"><h3>00</h3><p>Happy clients</p></div><div class="box"><h3>00</h3><p>Years of work</p></div><div class="box"><h3>00</h3><p>Countries served</p></div></div></section>
-<section id="testimonials"><h2>Testimonials</h2><p class="note">Sample spaces for real client quotes.</p><div class="grid "><div class="box"><p>Client feedback number 1 will appear here.</p><h3>Name, company</h3></div><div class="box"><p>Client feedback number 2 will appear here.</p><h3>Name, company</h3></div><div class="box"><p>Client feedback number 3 will appear here.</p><h3>Name, company</h3></div></div></section>
-<section id="pricing"><h2>Pricing</h2><div class="grid "><div class="box"><h3>Starter</h3><p>A small site to get you online.</p><p><b>Custom quote</b></p><a class="btn" href="#contact">Request quote</a></div><div class="box"><h3>Business</h3><p>More pages, content editing and enquiry forms.</p><p><b>Custom quote</b></p><a class="btn" href="#contact">Request quote</a></div><div class="box"><h3>Advanced</h3><p>Online stores and web apps.</p><p><b>Custom quote</b></p><a class="btn" href="#contact">Request quote</a></div></div></section>
-<section id="faq"><h2>Common questions</h2><details><summary>How much does a website cost?</summary><p>It depends on the pages and features. You get a written quote before work starts.</p></details><details><summary>Can I update the site myself?</summary><p>Yes, if you want to. We can set up an editor and show your team how to use it.</p></details><details><summary>How long does it take?</summary><p>We give you a timeline with the quote, based on the size of the project.</p></details></section>
-<section id="contact"><h2>Ready to start? Tell us about your project</h2>
-<form novalidate><label>Name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label><label>Message<textarea name="message" rows="4" required></textarea></label><button class="btn">Send message</button><p id="msg" role="status"></p></form></section>
-</main>
-<footer><div class="w foot"><div><p class="logo">MAVENTRA</p><p>Web design and development.</p></div><p><a href="#services">Services</a><br><a href="#work">Work</a><br><a href="#faq">FAQ</a></p><p><a href="#contact">Start a project</a><br><a href="#top">Back to top</a><br>© 2026 MAVENTRA</p></div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-const $=s=>document.querySelector(s),nav=$('nav'),menu=$('#menu');
-menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
-nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false)};
-const kind=$('#kind');(kind.onchange=()=>$('#out').textContent=kind.value)();
-$('form').onsubmit=e=>{e.preventDefault();const f=e.target,bad=[...f.querySelectorAll('input,textarea')].filter(el=>{const no=!el.value.trim()||!el.validity.valid;el.setAttribute('aria-invalid',no);return no});
-if(bad.length){bad[0].focus();$('#msg').textContent='Fill in the highlighted fields with valid details.'}else{f.reset();$('#msg').textContent='Details look good. This demo form does not send anything yet.'}};
 
-try{
-const R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:true,alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.z=16;
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputEncoding=THREE.sRGBEncoding;
-const E=new THREE.Scene();[[0,8,0,10,1,4],[-9,1,3,1,9,3],[9,-2,-2,1,7,6],[2,3,10,3,1,1]].forEach(a=>{const l=new THREE.Mesh(new THREE.BoxGeometry(a[3],a[4],a[5]),new THREE.MeshBasicMaterial({color:0xffffff}));l.position.set(a[0],a[1],a[2]);E.add(l)});
-S.environment=new THREE.PMREMGenerator(R).fromScene(E,.04).texture;
-const mat=new THREE.MeshStandardMaterial({color:0xd8dade,metalness:1,roughness:.22}),disc=new THREE.CylinderGeometry(1,1,.18,64),rim=new THREE.TorusGeometry(.93,.075,12,64),all=new THREE.Group();S.add(all);
-for(let i=0;i<22;i++){const c=new THREE.Group(),d=new THREE.Mesh(disc,mat),r=new THREE.Mesh(rim,mat),r2=r.clone();r.rotation.x=r2.rotation.x=Math.PI/2;r.position.y=.09;r2.position.y=-.09;c.add(d,r,r2);
-const a=i*2.4,h=1-i/10.5,w=Math.sqrt(Math.max(0,1-h*h));c.userData={a:new THREE.Vector3(Math.cos(a)*w*4,h*4,Math.sin(a)*w*4),b:new THREE.Vector3((i-10.5)*1.25,Math.sin(i*.7)*1.2-2.5,Math.cos(i)*2)};c.scale.setScalar(.5+(i%4)*.14);c.rotation.set(i,i*1.7,i*.6);all.add(c)}
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let m=0,mx=0;
-function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
-function paint(){const goal=Math.min(1,scrollY/innerHeight);m+=(goal-m)*(still?1:.06);
-all.children.forEach(c=>{c.position.lerpVectors(c.userData.a,c.userData.b,m);if(!still){c.rotation.x+=.004;c.rotation.z+=.002}});
-const phone=innerWidth<760;all.position.set(phone?0:3.5*(1-m),phone?2.5:0,0);all.scale.setScalar(phone?.6:1);all.rotation.y=still?0:Math.sin(Date.now()/6000)*.4*(1-m)+mx;
-$('#bg').style.opacity=1-m*.65;R.render(S,C);if(!still)requestAnimationFrame(paint)}
-addEventListener('resize',()=>{size();still&&paint()});addEventListener('pointermove',e=>mx=(e.clientX/innerWidth-.5)*.5);still&&addEventListener('scroll',paint);size();paint();
-}catch(e){$('#bg').hidden=true}
-</script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MAVENTRA — Web Development Agency</title>
+    <meta name="description"
+        content="MAVENTRA is a full-service web development agency crafting fast business websites, e-commerce stores, and custom web applications for growing brands.">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600&family=Figtree:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <header>
+        <div class="w">
+            <a class="logo" href="#top">MAVENTRA</a>
+            <button id="menu" aria-expanded="false">Menu</button>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="w">
+        <section class="hero" id="top">
+            <div>
+                <h1>Websites built to win trust and revenue</h1>
+                <p>MAVENTRA is a web development agency partnering with ambitious businesses to design, build, and scale
+                    high-converting websites, online stores, and custom web apps.</p>
+                <a class="btn" href="#contact">Start a project</a>
+            </div>
+            <div class="box">
+                <label for="kind">What are you looking to build?
+                    <select id="kind">
+                        <option
+                            value="Custom multi-page site with responsive UI, on-page SEO, CMS editing, and lead-capture forms. Typical timeline: 3–4 weeks.">
+                            Business website</option>
+                        <option
+                            value="High-converting storefront with product filtering, cart, Stripe/Razorpay checkout, and order management. Typical timeline: 5–7 weeks.">
+                            Online store</option>
+                        <option
+                            value="Full-stack web application with authentication, dashboards, API integrations, and scalable database architecture. Typical timeline: 8–12 weeks.">
+                            Web app</option>
+                        <option
+                            value="UI/UX overhaul, Core Web Vitals speed optimization, and clean migration preserving your existing SEO rankings. Typical timeline: 2–4 weeks.">
+                            Website redesign</option>
+                    </select>
+                </label>
+                <p id="out" class="out-text" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="clients">
+            <h2>Trusted by growing teams</h2>
+            <p class="note">Brands across SaaS, retail, logistics, and professional services rely on MAVENTRA.</p>
+            <div class="grid logos">
+                <div class="box brand-mark">Northfield</div>
+                <div class="box brand-mark">Kestrel Supply</div>
+                <div class="box brand-mark">Verve Dental</div>
+                <div class="box brand-mark">Ledgerflow</div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About MAVENTRA</h2>
+            <p class="lead">We are a senior-led web development agency that turns complex business goals into fast,
+                dependable digital products.</p>
+            <p class="body-copy">From initial strategy and wireframes to deployment and ongoing care, our designers and
+                engineers work directly with founders and marketing teams—no layers of account managers, no bloated
+                templates, just clean code built to perform.</p>
+        </section>
+
+        <section id="services" class="rows">
+            <h2>What we build</h2>
+            <article>
+                <h3>Business websites</h3>
+                <p>Custom marketing and corporate sites built for clarity, fast load times, technical SEO, and
+                    measurable lead generation across every device.</p>
+            </article>
+            <article>
+                <h3>Online stores</h3>
+                <p>Conversion-focused Shopify and custom e-commerce storefronts with seamless checkout, payment
+                    gateways, inventory sync, and easy catalog management.</p>
+            </article>
+            <article>
+                <h3>Web applications</h3>
+                <p>Customer portals, SaaS dashboards, booking platforms, and internal workflow tools engineered with
+                    React, Next.js, Node.js, and PostgreSQL.</p>
+            </article>
+            <article>
+                <h3>UI and UX design</h3>
+                <p>User flows, wireframes, design systems, and interactive Figma prototypes tested with you before a
+                    single line of production code is written.</p>
+            </article>
+            <article>
+                <h3>Care and support</h3>
+                <p>Proactive security updates, performance monitoring, bug fixes, hosting management, and iterative
+                    feature enhancements after launch.</p>
+            </article>
+        </section>
+
+        <section id="work">
+            <h2>Featured work</h2>
+            <p class="note">Selected web projects delivered by the MAVENTRA team.</p>
+            <div class="grid">
+                <article class="box work-card">
+                    <div class="shot">
+                        <span class="tag">E-commerce</span>
+                        <strong>Kestrel Supply</strong>
+                    </div>
+                    <h3>Outdoor gear online store</h3>
+                    <p>Rebuilt a slow catalog site into a mobile-first storefront with instant filtering and streamlined
+                        checkout—cutting page load time by 58% and boosting mobile conversions by 34%.</p>
+                    <p class="meta">Shopify · Liquid · Tailwind CSS</p>
+                </article>
+                <article class="box work-card">
+                    <div class="shot">
+                        <span class="tag">Business website</span>
+                        <strong>Verve Dental</strong>
+                    </div>
+                    <h3>Multi-clinic booking site</h3>
+                    <p>Designed and launched a calm, accessible site for a four-clinic dental group with live
+                        appointment booking and local SEO pages—lifting monthly enquiries by 2.1×.</p>
+                    <p class="meta">Next.js · Headless CMS · Vercel</p>
+                </article>
+                <article class="box work-card">
+                    <div class="shot">
+                        <span class="tag">Web app</span>
+                        <strong>Ledgerflow</strong>
+                    </div>
+                    <h3>Client invoicing portal</h3>
+                    <p>Built a secure SaaS web app with role-based accounts, automated PDF invoicing, Stripe billing,
+                        and real-time cashflow dashboards serving 1,400+ active users.</p>
+                    <p class="meta">React · Node.js · PostgreSQL</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="why">
+            <h2>Why choose MAVENTRA</h2>
+            <div class="grid">
+                <div class="box">
+                    <h3>Clear communication</h3>
+                    <p>Fixed milestones, weekly demos, and honest technical advice—you always know what is being built,
+                        why it matters, and when it ships.</p>
+                </div>
+                <div class="box">
+                    <h3>Performance first</h3>
+                    <p>Every layout is crafted mobile-first, accessible, and engineered for fast Core Web Vitals and
+                        clean technical SEO right out of the box.</p>
+                </div>
+                <div class="box">
+                    <h3>Full ownership</h3>
+                    <p>You retain 100% ownership of your domain, repository, and design files—plus walkthrough videos so
+                        your team can update content confidently.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech">
+            <h2>Technologies we use</h2>
+            <ul class="chips">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>Next.js</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>PostgreSQL</li>
+                <li>Tailwind CSS</li>
+                <li>WordPress</li>
+                <li>Shopify</li>
+                <li>Figma</li>
+                <li>AWS</li>
+            </ul>
+        </section>
+
+        <section id="process">
+            <h2>How a project runs</h2>
+            <ol>
+                <li>
+                    <h3>Discover &amp; scope</h3>
+                    <p>We align on business goals, target audience, required pages or features, timeline, and a
+                        transparent fixed quote.</p>
+                </li>
+                <li>
+                    <h3>Design &amp; prototype</h3>
+                    <p>We craft wireframes and visual layouts in Figma so you can review the experience and request
+                        refinements early.</p>
+                </li>
+                <li>
+                    <h3>Build, test &amp; launch</h3>
+                    <p>We develop with clean code, QA across real phones and browsers, configure analytics and SEO, and
+                        launch with 30 days of support.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="stats">
+            <h2>MAVENTRA in numbers</h2>
+            <div class="grid logos">
+                <div class="box">
+                    <h3>45+</h3>
+                    <p>Projects delivered</p>
+                </div>
+                <div class="box">
+                    <h3>32+</h3>
+                    <p>Clients served</p>
+                </div>
+                <div class="box">
+                    <h3>4+</h3>
+                    <p>Years building</p>
+                </div>
+                <div class="box">
+                    <h3>8</h3>
+                    <p>Countries reached</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <h2>What clients say</h2>
+            <div class="grid">
+                <article class="box quote-card">
+                    <p class="quote">“MAVENTRA completely transformed our online store. Checkout feels effortless on
+                        mobile, and our team can finally update products in minutes without calling a developer.”</p>
+                    <h3>Rohan Mehta</h3>
+                    <p class="meta">Founder, Kestrel Supply</p>
+                </article>
+                <article class="box quote-card">
+                    <p class="quote">“They hit every deadline, explained trade-offs in plain English, and delivered a
+                        website that doubled our booked consultations within two months of launch.”</p>
+                    <h3>Dr. Ananya Rao</h3>
+                    <p class="meta">Director, Verve Dental</p>
+                </article>
+                <article class="box quote-card">
+                    <p class="quote">“Clean React architecture, thoughtful UX details, and zero surprises. Working with
+                        MAVENTRA felt like adding a dependable product engineering team overnight.”</p>
+                    <h3>Daniel Brooks</h3>
+                    <p class="meta">Co-founder, Ledgerflow</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <h2>Pricing packages</h2>
+            <p class="note">Transparent starting rates. Every project receives a tailored written proposal after a quick
+                discovery call.</p>
+            <div class="grid">
+                <div class="box price-card">
+                    <span class="tag">Starter</span>
+                    <h3>Business Launch</h3>
+                    <p class="price">$1,500<span> starting</span></p>
+                    <p>Ideal for startups and local businesses needing a sharp, credible online presence.</p>
+                    <ul class="list">
+                        <li>Up to 5 custom-designed pages</li>
+                        <li>Mobile-first responsive layout</li>
+                        <li>Contact form &amp; basic SEO setup</li>
+                        <li>2–3 week turnaround</li>
+                    </ul>
+                    <a class="btn" href="#contact">Request quote</a>
+                </div>
+                <div class="box price-card featured">
+                    <span class="tag">Most popular</span>
+                    <h3>Growth Website</h3>
+                    <p class="price">$3,500<span> starting</span></p>
+                    <p>Built for established brands that need content editing, integrations, and higher conversions.</p>
+                    <ul class="list">
+                        <li>Up to 12 pages + CMS editor</li>
+                        <li>Custom UI/UX design system</li>
+                        <li>Analytics, speed &amp; SEO optimization</li>
+                        <li>4–5 week turnaround</li>
+                    </ul>
+                    <a class="btn" href="#contact">Request quote</a>
+                </div>
+                <div class="box price-card">
+                    <span class="tag">Custom</span>
+                    <h3>Store or Web App</h3>
+                    <p class="price">$7,500<span> starting</span></p>
+                    <p>Full-featured e-commerce stores, customer portals, and bespoke web applications.</p>
+                    <ul class="list">
+                        <li>Custom flows, APIs &amp; databases</li>
+                        <li>Auth, payments &amp; admin dashboards</li>
+                        <li>QA testing &amp; 30-day launch care</li>
+                        <li>6–12 week turnaround</li>
+                    </ul>
+                    <a class="btn" href="#contact">Request quote</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>Common questions</h2>
+            <details>
+                <summary>How much does a custom website cost?</summary>
+                <p>Starter business sites begin at $1,500, growth sites with a CMS begin at $3,500, and custom
+                    e-commerce stores or web apps start at $7,500. You receive a clear, itemized proposal before any
+                    work begins.</p>
+            </details>
+            <details>
+                <summary>How long does a typical project take?</summary>
+                <p>A focused business website usually ships in 2–4 weeks. Larger CMS sites take 4–5 weeks, while
+                    e-commerce platforms and full-stack web apps range from 6–12 weeks depending on scope.</p>
+            </details>
+            <details>
+                <summary>Can my team update text and images ourselves?</summary>
+                <p>Yes. We integrate an easy-to-use CMS such as WordPress, Shopify, or a headless editor, and include
+                    short walkthrough videos so your team can manage pages without touching code.</p>
+            </details>
+            <details>
+                <summary>Do I own the website code and design files?</summary>
+                <p>Absolutely. Once the final milestone is settled, full ownership of the codebase, Figma designs,
+                    domain, and hosting accounts belongs entirely to you.</p>
+            </details>
+            <details>
+                <summary>Do you offer maintenance and support after launch?</summary>
+                <p>Every project includes 30 days of post-launch bug-fix support. After that, you can opt into a
+                    flexible monthly care plan covering updates, backups, monitoring, and new feature work.</p>
+            </details>
+        </section>
+
+        <section id="contact">
+            <h2>Ready to start? Tell us about your project</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p class="lead">Let’s build something reliable, fast, and tailored to your customers.</p>
+                    <p class="body-copy">Share a quick overview of your goals, timeline, and budget range. We reply to
+                        every enquiry within one business day.</p>
+                    <dl class="contact-meta">
+                        <div>
+                            <dt>Email</dt>
+                            <dd><a href="mailto:hello@maventra.com">hello@maventra.com</a></dd>
+                        </div>
+                        <div>
+                            <dt>Response time</dt>
+                            <dd>Within 24 hours (Mon–Fri)</dd>
+                        </div>
+                        <div>
+                            <dt>Working with</dt>
+                            <dd>Clients worldwide, remote-first</dd>
+                        </div>
+                    </dl>
+                </div>
+                <form novalidate class="box">
+                    <label>Name
+                        <input name="name" required autocomplete="name" placeholder="Your full name">
+                    </label>
+                    <label>Work email
+                        <input name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+                    </label>
+                    <label>Project type
+                        <select name="projectType">
+                            <option>Business website</option>
+                            <option>Online store / E-commerce</option>
+                            <option>Custom web application</option>
+                            <option>Website redesign</option>
+                            <option>Maintenance &amp; support</option>
+                        </select>
+                    </label>
+                    <label>Project details
+                        <textarea name="message" rows="4" required
+                            placeholder="Tell us about your business, goals, and target launch date..."></textarea>
+                    </label>
+                    <button class="btn">Send message</button>
+                    <p id="msg" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="w foot">
+            <div>
+                <p class="logo">MAVENTRA</p>
+                <p class="foot-note">Web design, development &amp; digital product engineering.</p>
+                <p><a href="mailto:hello@maventra.com">hello@maventra.com</a></p>
+            </div>
+            <p>
+                <a href="#about">About</a><br>
+                <a href="#services">Services</a><br>
+                <a href="#work">Work</a><br>
+                <a href="#pricing">Pricing</a>
+            </p>
+            <p>
+                <a href="#faq">FAQ</a><br>
+                <a href="#contact">Start a project</a><br>
+                <a href="#top">Back to top</a><br>
+                © 2026 MAVENTRA
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
